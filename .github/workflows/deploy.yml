@@ -32,6 +32,7 @@ jobs:
             if (!html.includes("/*__FB_CFG__*/null")) throw new Error("FB_CFG placeholder bulunamadi!");
             fs.writeFileSync("dist/index.html", html.replace("/*__FB_CFG__*/null", cfg));
           '
+          cp -f preview.png icon.png manifest.json dist/ 2>/dev/null || true
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f3a2a">
 <title>Okey Masası</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Okey Masası">
+<meta property="og:title" content="Okey Masası — 4 Kişilik Online Okey">
+<meta property="og:description" content="Arkadaşlarınla özel odada gerçek zamanlı 4 kişilik okey oyna!">
+<meta property="og:url" content="https://poguex1.github.io/poguex1okey/">
+<meta property="og:image" content="https://poguex1.github.io/poguex1okey/preview.png">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Okey Masası — 4 Kişilik Online Okey">
+<meta name="twitter:description" content="Arkadaşlarınla özel odada gerçek zamanlı 4 kişilik okey oyna!">
+<meta name="twitter:image" content="https://poguex1.github.io/poguex1okey/preview.png">
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -43,6 +57,7 @@ button{font:inherit}
 .sp.empty{background:rgba(0,0,0,.2);border:2px dashed rgba(255,255,255,.35);color:#f3ecd8;box-shadow:none}
 .sp b{overflow-wrap:anywhere}.sp small{opacity:.7;font-size:11px}
 .sp .sit{padding:6px 14px;border:0;border-radius:10px;background:var(--gold);color:#2a1d05;font-weight:700;cursor:pointer}
+.sp .sit.mv{padding:4px 11px;font-size:12px;background:rgba(224,168,46,.22);color:#f6cb5c;border:1px solid rgba(224,168,46,.55)}
 .sp.t{grid-area:t;aspect-ratio:auto}.sp.l{grid-area:l}.sp.r{grid-area:r}.sp.b{grid-area:b}
 .cross .c{grid-area:c;text-align:center}.cross .c b{font-size:30px;display:block}.cross .c small{opacity:.7}
 .av{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#2a1d05;font-weight:800}
@@ -175,6 +190,9 @@ background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/100% 
 .emob.p3{left:7.5cqw;top:21cqw}
 @keyframes emof{0%{opacity:0;margin-top:1.4cqw;scale:.65}14%{opacity:1;margin-top:0;scale:1.08}24%{scale:1}78%{opacity:1;margin-top:-1.4cqw}100%{opacity:0;margin-top:-3.4cqw}}
 .rtag{position:absolute;left:calc(max(32px,5.2cqw)*2 + 3.6cqw);top:1.8cqw;max-width:15cqw;padding:.4cqw 1.1cqw;border-radius:999px;background:rgba(9,32,22,.62);border:.18cqw solid rgba(224,168,46,.45);color:#f3ecd8;font-size:max(10px,1.35cqw);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:5}
+.sortb{position:absolute;right:20.5cqw;top:27.6cqw;display:flex;gap:.7cqw;z-index:5}
+.sortb button{border:.2cqw solid rgba(224,168,46,.6);background:rgba(9,32,22,.76);color:#f6e6b8;border-radius:999px;padding:.55cqw 1.3cqw;font-size:max(10px,1.35cqw);font-weight:700;cursor:pointer;white-space:nowrap;box-shadow:0 .3cqw .9cqw rgba(0,0,0,.35);backdrop-filter:blur(4px);transition:background .14s,border-color .14s,transform .1s}
+.sortb button:active{transform:scale(.95)}
 .rtitle{text-align:center;font-size:16px;font-weight:800;color:#f6cb5c;margin:-2px 0 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rbox{background:rgba(0,0,0,.22);border:1px solid rgba(224,168,46,.32);border-radius:16px;padding:12px 12px 10px;margin-top:10px}
 .rhd{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
@@ -316,6 +334,9 @@ background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/100% 
 .emob{font-size:max(22px,6.4cqw);padding:1cqw 2.4cqw;border-width:.5cqw}
 .emob.p0{top:auto;bottom:65cqw}.emob.p1{right:11cqw;top:30%}.emob.p2{top:10.5cqw}.emob.p3{left:11cqw;top:30%}
 .rtag{left:50%;top:24.5cqw;transform:translateX(-50%);max-width:56cqw;font-size:max(10px,2.7cqw);padding:.7cqw 2.2cqw}
+.sortb{position:static;display:contents}
+.sortb button{position:absolute;bottom:57.6cqw;width:28cqw;padding:1.2cqw 1.5cqw;font-size:max(10px,2.9cqw);border-width:.4cqw;text-align:center}
+.sortb .sb1{left:3cqw}.sortb .sb2{right:3cqw}
 .xov .win{width:88%}.xov .mb2{font-size:max(14px,4cqw);padding:2cqw 5cqw}
 .etop .pav{width:5.6cqw;height:5.6cqw;margin-right:1.4cqw}.me .pav{width:5cqw;height:5cqw;margin-right:1.2cqw}
 }
@@ -351,6 +372,7 @@ body.wide .tag{margin:0;font-size:15px;text-align:left}
 .seg button:not(:disabled):not(.on):hover{background:rgba(255,255,255,.09)}
 .dbtn:hover{background:rgba(195,38,38,.45);border-color:#ff8a80;transform:translateY(-1px)}
 .ritem:hover{background:rgba(224,168,46,.14);border-color:var(--gold)}
+.sortb button:hover{background:rgba(224,168,46,.24);border-color:var(--gold);color:#fff}
 }
 </style>
 </head>
@@ -367,9 +389,9 @@ const FB_CFG = /*__FB_CFG__*/null;
 const NAMES=["Ayşe","Mehmet","Zeynep","Ali","Elif","Can","Selin","Burak","Defne","Emre","Merve","Kerem","Ceren","Onur","Deniz","Ece","Mert","Naz"];
 const COL=["#c28f10","#1f5fbf","#1b1b1b","#c62828"];
 const NS=24;
-const APP_VERSION="0.4.2";
+const APP_VERSION="0.4.3";
 const LOCAL_REF={set:async()=>{},delete:async()=>{}};
-let lv=0,spd=0,wasMine=false,doneSeen=false,muted=false,AC=null,confirmExit=false,tLeft=50,tInt=null,lastEvn=-1,pauseAt=0,lastTickSec=-1;
+let lv=0,spd=0,sortOn=false,wasMine=false,doneSeen=false,muted=false,AC=null,confirmExit=false,tLeft=50,tInt=null,lastEvn=-1,pauseAt=0,lastTickSec=-1;
 const $=id=>document.getElementById(id);
 const cl=o=>JSON.parse(JSON.stringify(o));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -495,10 +517,11 @@ const SND={
 };
 function snd(n){try{SND[n]()}catch(e){}}
 function toggleSnd(){muted=!muted;try{localStorage.setItem("okeySes",muted?"0":"1")}catch(e){}if(!muted)snd("pick");render()}
-function segHtml(){const cur=S&&S.ver===2?(S.lv||0):lv,ro=S&&S.ver===2&&S.host!==me,sp=!(S&&S.ver===2)||S.host===me;
-  return `<div class="seghd">Bot zorluğu</div><div class="seg">${["Kolay","Orta","Zor"].map((n,i)=>`<button data-lv="${i}"${ro?" disabled":""} class="${cur===i?"on":""}">${n}</button>`).join("")}</div>${sp?`<div class="seghd">Bot hızı</div><div class="seg sm">${["Normal","Hızlı"].map((n,i)=>`<button data-sp="${i}" class="${spd===i?"on":""}">${n}</button>`).join("")}</div>`:""}`}
-function bindLv(){document.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>setLv(+b.dataset.lv));document.querySelectorAll("[data-sp]").forEach(b=>b.onclick=()=>setSpd(+b.dataset.sp))}
+function segHtml(){const cur=S&&S.ver===2?(S.lv||0):lv,curS=S&&S.ver===2?!!S.sort:sortOn,ro=S&&S.ver===2&&S.host!==me,sp=!(S&&S.ver===2)||S.host===me;
+  return `<div class="seghd">Bot zorluğu</div><div class="seg">${["Kolay","Orta","Zor"].map((n,i)=>`<button data-lv="${i}"${ro?" disabled":""} class="${cur===i?"on":""}">${n}</button>`).join("")}</div>${sp?`<div class="seghd">Bot hızı</div><div class="seg sm">${["Normal","Hızlı"].map((n,i)=>`<button data-sp="${i}" class="${spd===i?"on":""}">${n}</button>`).join("")}</div>`:""}<div class="seghd">Otomatik Diz</div><div class="seg sm">${["Kapalı","Açık"].map((n,i)=>`<button data-sr="${i}"${ro?" disabled":""} class="${(curS?1:0)===i?"on":""}">${n}</button>`).join("")}</div>`}
+function bindLv(){document.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>setLv(+b.dataset.lv));document.querySelectorAll("[data-sp]").forEach(b=>b.onclick=()=>setSpd(+b.dataset.sp));document.querySelectorAll("[data-sr]").forEach(b=>b.onclick=()=>setSort(+b.dataset.sr))}
 function setSpd(i){spd=i?1:0;try{localStorage.setItem("okeySpd",spd?"Hızlı":"Normal")}catch(e){}render()}
+function setSort(i){sortOn=!!i;try{localStorage.setItem("okeySort",sortOn?"1":"0")}catch(e){}if(S&&S.ver===2&&S.phase=="lobby"&&S.host===me){S=cl(S);S.sort=sortOn;save()}else render()}
 function setLv(i){lv=i;try{localStorage.setItem("okeyLv",i)}catch(e){}if(S&&S.ver===2&&S.phase=="lobby"&&S.host===me){S=cl(S);S.lv=i;save()}else render()}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 const nm=()=>prof?prof.name:"Misafir";
@@ -621,7 +644,7 @@ async function save(){
   try{await ref.set(out)}catch(e){note="Kaydedilemedi, bağlantı sorunu olabilir.";render()}
 }
 async function init(){
-  try{lv=+localStorage.getItem("okeyLv")||0;muted=localStorage.getItem("okeySes")==="0";spd=localStorage.getItem("okeySpd")==="Hızlı"?1:0}catch(e){}
+  try{lv=+localStorage.getItem("okeyLv")||0;muted=localStorage.getItem("okeySes")==="0";spd=localStorage.getItem("okeySpd")==="Hızlı"?1:0;sortOn=localStorage.getItem("okeySort")==="1"}catch(e){}
   if(!FB_CFG||typeof firebase==="undefined"){
     local=true;authReady=true;ref=LOCAL_REF;
     let old="";
@@ -669,7 +692,7 @@ function needName(){if(prof)return false;editProf=true;render();return true}
 function soloGame(){
   if(needName())return;
   unsubRoom();clearRoomState();stopRoomList();modal=null;menuMsg="";
-  S={ver:2,lv,phase:"lobby",host:me,seats:[{k:"h",u:me,n:nm(),av:prof.av},{k:"e"},{k:"e"},{k:"e"}],v:0};deal();
+  S={ver:2,lv,sort:sortOn,phase:"lobby",host:me,seats:[{k:"h",u:me,n:nm(),av:prof.av},{k:"e"},{k:"e"},{k:"e"}],v:0};deal();
 }
 function newTable(){
   if(needName()||!onlineReady()||roomBusy)return;
@@ -684,7 +707,7 @@ async function createRoom(){
     let pin="";
     for(let t=0;t<40;t++){pin=String(1000+Math.floor(Math.random()*9000));if(!openRooms.some(r=>r.codeHash===codeHash(pin,r.id)))break}
     const now=Date.now();
-    const d={ver:2,lv,phase:"lobby",host:me,seats:[{k:"h",u:me,n:nm(),av:prof.av},{k:"e"},{k:"e"},{k:"e"}],v:1,name,createdAt:now,upAt:now,codeHash:codeHash(pin,id)};
+    const d={ver:2,lv,sort:sortOn,phase:"lobby",host:me,seats:[{k:"h",u:me,n:nm(),av:prof.av},{k:"e"},{k:"e"},{k:"e"}],v:1,name,createdAt:now,upAt:now,codeHash:codeHash(pin,id)};
     await db.collection("rooms").doc(id).set(d);
     roomBusy=false;attachRoom(id,pin,d);
   }catch(e){roomBusy=false;if(modal)modal.err="Oda oluşturulamadı, bağlantını kontrol et.";render()}
@@ -720,13 +743,38 @@ async function joinById(id,code,isAuto){
     render();return false;
   }
 }
-function sit(i){if(needName())return;S=cl(S);S.seats[i]={k:"h",u:me,n:nm(),av:prof.av};if(Array.isArray(S.kicked))S.kicked=S.kicked.filter(x=>x!==me);save()}
+function sit(i){
+  if(needName()||!S||S.phase!="lobby"||!S.seats[i]||S.seats[i].k!="e")return;
+  S=cl(S);
+  const old=S.seats.findIndex(x=>x&&x.u===me);
+  if(old>=0)S.seats[old]={k:"e"};
+  S.seats[i]={k:"h",u:me,n:nm(),av:prof.av};
+  if(Array.isArray(S.kicked))S.kicked=S.kicked.filter(x=>x!==me);
+  save();
+}
+function backToLobby(){
+  if(!S||S.host!==me||!roomId)return;
+  S={ver:2,phase:"lobby",host:S.host,v:S.v||0,name:S.name||defRoomName(),codeHash:S.codeHash||"",lv:S.lv||0,sort:!!S.sort,createdAt:S.createdAt||Date.now(),
+    seats:S.seats.map(x=>x&&x.k=="h"?{k:"h",u:x.u,n:x.n,av:x.av}:{k:"e"})};
+  dealKey=null;slots=Array(NS).fill(null);sel=null;note="";inv="";emoOpen=false;emoLive=[];flipped.clear();
+  save();
+}
 function openExit(){if(!roomId){clearTimeout(bt);bt=null;timerStop();if(!pauseAt)pauseAt=Date.now()}confirmExit=true;emoOpen=false;render()}
 function closeTable(){
   const curS=S,curRef=ref,curId=roomId,curSeat=mySeat;
   unsubRoom();clearRoomState();render();
   if(!curId||!curS)return Promise.resolve();
-  if(curS.host===me)return curRef.delete().catch(()=>{});
+  if(curS.host===me){
+    if(curS.phase=="lobby")return curRef.delete().catch(()=>{});
+    const oh=curS.seats.find(x=>x&&x.k=="h"&&x.u&&x.u!==me);
+    if(!oh)return curRef.delete().catch(()=>{});
+    const next=cl(curS);delete next.emo;
+    next.host=oh.u;
+    if(curSeat>=0){const o=next.seats[curSeat]||{};next.seats[curSeat]={k:"b",n:o.n||"Bot",av:o.av==null?curSeat:o.av}}
+    next.ev=((curSeat>=0&&curS.seats[curSeat]&&curS.seats[curSeat].n)||"Masa sahibi")+" ayrıldı, yerine bot geçti";
+    next.evn=(next.evn||0)+1;next.v=(next.v||0)+1;next.upAt=Date.now();
+    return curRef.set(next).catch(()=>{});
+  }
   if(curSeat>=0){
     const next=cl(curS);delete next.emo;
     if(next.phase=="lobby")next.seats[curSeat]={k:"e"};
@@ -738,8 +786,8 @@ function closeTable(){
 }
 async function invite(){
   if(!roomCode)return;
-  const url=roomLink();
-  try{if(navigator.share){await navigator.share({title:"Okey Masası",text:"Okey oynayalım! Oda kodu: "+roomCode,url});return}}catch(e){if(e&&e.name=="AbortError")return}
+  const url=roomLink(),txt="🎴 "+((S&&S.name)||"Okey Masası")+" masasına gel! Oda kodu: "+roomCode;
+  try{if(navigator.share){await navigator.share({title:"Okey Masası",text:txt,url});return}}catch(e){if(e&&e.name=="AbortError")return}
   try{await navigator.clipboard.writeText(url);inv="Oda bağlantısı kopyalandı, arkadaşlarına gönder."}catch(e){inv="Bağlantı: "+url}
   render();
 }
@@ -881,6 +929,80 @@ function tapSlot(i,left){
   else if(sel===i)sel=null;
   else{put(slots[sel],i,left,sel);sel=null}
   note="";render();
+}
+/* yerel ıstaka dizme: Firestore'a yazmaz, sadece slots düzenini günceller */
+function packSlots(gs){
+  const C=cols(),clean=gs.filter(g=>g&&g.length),tot=clean.reduce((a,g)=>a+g.length,0);
+  const run=(wrap,gapAll)=>{
+    const out=Array(NS).fill(null);let p=0,n=0;
+    for(const g of clean){
+      if(wrap&&p%C!=0&&p%C+g.length>C)p=Math.ceil(p/C)*C;
+      if(p+g.length>NS)return null;
+      for(const x of g){out[p++]=x;n++}
+      if((gapAll||g.length>=2)&&p<NS&&p%C!=0)p++;
+    }
+    return n===tot?out:null;
+  };
+  const r=run(true,true)||run(false,true)||run(false,false);
+  if(r)return r;
+  const out=Array(NS).fill(null);let p=0;
+  for(const g of clean)for(const x of g)if(p<NS)out[p++]=x;
+  return out;
+}
+function bestGroups(h){
+  const c=[0,1,2,3].map(()=>Array.from({length:15},()=>[])),J=[];
+  h.forEach(id=>{if(isJ(id))J.push(id);else{const t=T(id);c[t.r][t.n].push(id)}});
+  let bestCov=-1,bestG=[],nodes=0;
+  (function go(k,jIdx,cov,gs){
+    if(nodes++>2500)return;
+    while(k<52&&!c[(k/13)|0][k%13+1].length)k++;
+    if(k>=52){
+      if(cov>bestCov){bestCov=cov;bestG=gs.slice()}
+      return;
+    }
+    const r=(k/13)|0,n=k%13+1,remJ=J.length-jIdx;
+    for(const [s,e] of RN[n]){
+      let need=0;for(let p=s;p<=e;p++)if(!c[r][p>13?1:p].length)need++;
+      if(need>remJ)continue;
+      const used=[],g=[];let jj=jIdx;
+      for(let p=s;p<=e;p++){const i=p>13?1:p,q=c[r][i];if(q.length){const id=q.pop();used.push([i,id]);g.push(id)}else g.push(J[jj++])}
+      gs.push(g);go(k,jj,cov+e-s+1,gs);gs.pop();
+      used.forEach(([i,id])=>c[r][i].push(id));
+    }
+    const dg=[0,1,2,3].filter(o=>o!=r&&c[o][n].length);
+    for(let m=0;m<(1<<dg.length);m++){
+      const sec=dg.filter((o,i)=>m>>i&1);
+      for(const q of [3,4]){
+        const need=q-1-sec.length;if(need<0||need>remJ)continue;
+        const g=[c[r][n].pop(),...sec.map(o=>c[o][n].pop()),...J.slice(jIdx,jIdx+need)];
+        gs.push(g);go(k,jIdx+need,cov+q,gs);gs.pop();
+        c[r][n].push(g[0]);sec.forEach((o,i)=>c[o][n].push(g[i+1]));
+      }
+    }
+    const id=c[r][n].pop();go(k,jIdx,cov,gs);c[r][n].push(id);
+  })(0,0,0,[]);
+  return bestG;
+}
+function sortRuns(){
+  if(!S||S.phase!="play"||mySeat<0||!S.sort)return;
+  const h=S.hands[mySeat]||[],gs=bestGroups(h),used=new Set(gs.flat());
+  const rem=h.filter(id=>!used.has(id)),remJ=rem.filter(isJ),remN=rem.filter(id=>!isJ(id));
+  remN.sort((a,b)=>{const ta=T(a),tb=T(b);return ta.r-tb.r||ta.n-tb.n});
+  const out=[...gs];
+  if(remJ.length)out.push(remJ);
+  if(remN.length)out.push(remN);
+  slots=packSlots(out);sel=null;note="";snd("shuffle");render();
+}
+function sortPairs(){
+  if(!S||S.phase!="play"||mySeat<0||!S.sort)return;
+  const h=S.hands[mySeat]||[],J=h.filter(isJ),map=new Map();
+  h.filter(id=>!isJ(id)).forEach(id=>{const t=T(id),k=t.r*14+t.n;if(!map.has(k))map.set(k,[]);map.get(k).push(id)});
+  const pairs=[],singles=[];
+  [...map.keys()].sort((a,b)=>a-b).forEach(k=>{const a=map.get(k);if(a.length>=2)pairs.push(a);else singles.push(a[0])});
+  const out=[...pairs];
+  if(J.length)out.push(J);
+  if(singles.length)out.push(singles);
+  slots=packSlots(out);sel=null;note="";snd("shuffle");render();
 }
 function nb(h,id){
   const t=T(id);let p=0;
@@ -1084,7 +1206,7 @@ function render(){
   if(S.phase=="lobby"){
     scr("lobby");inLobby=true;wasMine=doneSeen=false;confirmExit=false;
     const pos=["b","r","t","l"],cnt=S.seats.filter(s=>s.k!="e").length,isH=S.host===me;
-    const card=(s,i)=>`<div class="sp ${pos[i]}${s.k=="e"?" empty":""}"><span class="av${s.k=="e"?" e":""}">${s.k=="e"?"+":avOf(s,i)}</span><b>${s.k=="e"?"Boş koltuk":esc(s.n)}</b>${s.u===S.host?"<small>masa sahibi</small>":""}${s.u===me?"<small>sen</small>":""}${s.k=="e"&&mySeat<0?`<button class="sit" data-i="${i}">Otur</button>`:""}</div>`;
+    const card=(s,i)=>`<div class="sp ${pos[i]}${s.k=="e"?" empty":""}"><span class="av${s.k=="e"?" e":""}">${s.k=="e"?"+":avOf(s,i)}</span><b>${s.k=="e"?"Boş koltuk":esc(s.n)}</b>${s.u===S.host?"<small>masa sahibi</small>":""}${s.u===me?"<small>sen</small>":""}${s.k=="e"?`<button class="sit${mySeat>=0?" mv":""}" data-i="${i}">${mySeat<0?"Otur":"Geç"}</button>`:""}</div>`;
     app.innerHTML=`${topBarHtml()}<div class="grid2 lob"><div class="panel">${S.name?`<div class="rtitle">🏠 ${esc(S.name)}</div>`:""}${roomCode?`<div class="rcode" id="rcopy" role="button" tabindex="0" title="Oda kodunu kopyala" aria-label="Oda kodunu kopyala"><small>ODA KODU</small><b>${esc(roomCode)}</b><span class="rcic">${IC.copy}<span>Kopyala</span></span></div>`:""}<div class="cross">${S.seats.map(card).join("")}<div class="c"><b>${cnt}/4</b><small>oyuncu</small></div></div></div><div class="panel"><div class="phdr">Masa Ayarları</div><div>${segHtml()}</div><div class="menu">${isH?`<button class="mbtn gold" id="go"><span class="mi">▶</span><span><b>Başlat</b><small>${cnt<4?"Boş koltuklara bot gelir":"Masa dolu"}</small></span></button>`:`<p class="wait">Masa sahibinin başlatması bekleniyor…</p>`}${roomCode?`<button class="mbtn" id="iv"><span class="mi">🔗</span><span><b>Arkadaşını davet et</b><small>Oda bağlantısını paylaş veya kopyala</small></span></button>`:""}</div>${inv?`<p class="toast">${esc(inv)}</p>`:""}<button class="dbtn" id="cm">${isH?IC.trash:IC.exit}<span>${isH?"Masayı iptal et":"Odadan ayrıl"}</span></button></div></div><p class="ver">v${APP_VERSION}</p>`;
     app.querySelectorAll(".sit").forEach(b=>b.onclick=()=>sit(+b.dataset.i));
     bindProf();bindLv();on("go",deal);on("iv",invite);on("cm",closeTable);on("rcopy",copyCode);const rc=$("rcopy");if(rc)rc.onkeydown=k=>{if(k.key=="Enter"||k.key==" "){k.preventDefault();copyCode()}};return;
@@ -1108,7 +1230,7 @@ function render(){
     if(x!=null&&!dn){if(anim){c+=" dealin";stl=`animation-delay:${(idx++)*35}ms`}else if(!known.has(x))c+=" fresh";if(flipAnim===x)c+=" flipin"}
     return `<div class="s${sel===i&&!dn?" sel":""}" tabindex="0" data-i="${i}">${x!=null?(!myWin&&flipped.has(x)&&isJ(x)?jk(c,stl):tl(x,c,stl)):""}</div>`}).join("");
   const dcls=id=>seenD.has(id)?"":" drop";
-  const hostBtns=S.host===me?`<button class="mb2" id="nw">Yeni el</button><button class="mb2 alt" id="cm">Ana menü</button>`:`<small>Yeni eli masa sahibi başlatır</small><button class="mb2 alt" id="cm">Ana menü</button>`;
+  const hostBtns=roomId?(S.host===me?`<button class="mb2" id="nw">Yeni el</button><button class="mb2 alt" id="lb">Lobiye dön</button>`:`<small>Yeni el veya lobi için masa sahibi bekleniyor</small><button class="mb2 alt" id="cm">Odadan ayrıl</button>`):`<button class="mb2" id="nw">Yeni el</button><button class="mb2 alt" id="cm">Ana menü</button>`;
   let win="";
   if(dn){
     const btns=`<span class="wb">${hostBtns}</span>`;
@@ -1132,9 +1254,10 @@ function render(){
     return `<div class="pile ${pos}${mine?" mydisc"+(armed?" armed":""):""}${d.length?"":" empty"}" data-p="${i}">${tiles}</div>`;
   };
   const pl=(i,cls)=>`<div class="edge ${cls}${S.turn==i&&S.phase=="play"?" act":""}"><div class="plate">${pav(S.seats[i],i)}<span class="pn">${esc(S.seats[i].n)}${S.seats[i].k=="b"?" · bot":""}</span></div><div class="tops">${"<i></i>".repeat(S.hands[i].length)}</div></div>`;
-  const exitMsg=S.host===me?"Maçı iptal edip ana ekrana dönmek istiyor musun?":(roomId&&mySeat>=0?"Masadan ayrılmak istiyor musun? Yerine bot devam edecek.":"Ana menüye dönmek istiyor musun?");
+  const hasOtherH=!!(roomId&&S.seats.some(x=>x&&x.k=="h"&&x.u&&x.u!==me));
+  const exitMsg=S.host===me?(hasOtherH?"Masadan ayrılmak istiyor musun? Masa sahipliği diğer oyuncuya geçecek ve yerine bot devam edecek.":"Maçı iptal edip ana ekrana dönmek istiyor musun?"):(roomId&&mySeat>=0?"Masadan ayrılmak istiyor musun? Yerine bot devam edecek.":"Ana menüye dönmek istiyor musun?");
   const showTm=humanTurn();if(showTm)tLeft=turnLeft();
-  const canEmo=!!(roomId&&mySeat>=0);
+  const canEmo=!!(roomId&&mySeat>=0),canSort=!!(S.sort&&mySeat>=0&&S.phase=="play");
   const emoCd=Date.now()-emoLast<2500;
   app.innerHTML=`<div class="stage">
    <button class="hbtn" id="hp">?</button><button class="hbtn sbtn" id="sb">${muted?"🔇":"🔊"}</button>${roomId&&S.name?`<div class="rtag" title="${esc(S.name)}">${esc(S.name)}</div>`:""}${canEmo?`<button class="hbtn ebtn${emoCd?" cd":""}" id="eb" aria-label="Emoji gönder">😀</button><div class="etray" id="etray"${emoOpen?"":" hidden"}>${EMOS.map(e=>`<button data-emo="${e}" aria-label="Emoji ${e}">${e}</button>`).join("")}</div>`:""}${mySeat>=0||S.host===me||roomId?`<button class="hbtn xbtn" id="xb" aria-label="Ana menü">🏠</button>`:""}
@@ -1146,6 +1269,7 @@ function render(){
     <div class="cw"><div class="deck${drawArm?" armed":""}"><div class="t back"><b>${S.deck.length}</b></div></div><small>Deste</small></div>
    </div>
    <div id="msg"${myTurn()?' class="mine"':""}${S.phase=="done"?" hidden":""}><span class="mt">${S.ev?esc(S.ev)+" · ":""}${st}${note?" "+esc(note):""}</span>${showTm?`<span id="tm" class="tmr${tLeft<=10?" low":""}">⏱ ${tLeft}</span>`:""}</div>
+   ${canSort?`<div class="sortb"><button class="sb1" id="sr1">Seri Diz</button><button class="sb2" id="sr2">Çift Diz</button></div>`:""}
    ${mySeat<0?`<div class="spec">İzleyicisin</div>`:`<div class="me${myTurn()?" act":""}"><div class="plate">${pav(S.seats[mySeat],mySeat)}<span class="pn">${esc(S.seats[mySeat].n)}</span></div></div><div id="rack"${myWin?` class="won"`:""}>${rackHtml}</div>`}
    ${win}
    ${confirmExit?`<div class="ov xov"><div class="win"><b>${exitMsg}</b><span class="wb"><button class="mb2" id="xno">Vazgeç</button><button class="mb2 alt" id="xyes">Evet, çık</button></span></div></div>`:""}
@@ -1159,7 +1283,8 @@ function render(){
   if(dn){if(!doneSeen){doneSeen=true;snd(okFin?"winOk":S.win==mySeat?"win":"lose")}}else doneSeen=false;
   if(dn&&mySeat>=0&&S.dealId&&prof&&prof.lastDeal!==S.dealId){prof.lastDeal=S.dealId;prof.stats.games++;if(myWin){prof.stats.wins++;if(okFin)prof.stats.okeyWins++}storeProf()}
   flipAnim=-1;known=new Set(h);[0,1,2,3].forEach(i=>S.disc[i].forEach(id=>seenD.add(id)));
-  on("hp",helpOn);on("sb",toggleSnd);on("nw",deal);on("cm",closeTable);on("xb",openExit);on("xno",()=>{confirmExit=false;render()});on("xyes",closeTable);
+  on("hp",helpOn);on("sb",toggleSnd);on("nw",deal);on("lb",backToLobby);on("cm",closeTable);on("xb",openExit);on("xno",()=>{confirmExit=false;render()});on("xyes",closeTable);
+  on("sr1",sortRuns);on("sr2",sortPairs);
   on("eb",e=>{e.stopPropagation();emoOpen=!emoOpen;const t=$("etray");if(t)t.hidden=!emoOpen});
   document.querySelectorAll("[data-emo]").forEach(b=>b.onclick=e=>{e.stopPropagation();sendEmo(b.dataset.emo)});
   timerSync();

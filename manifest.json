@@ -1,0 +1,15 @@
+{
+    "name": "Okey Masası",
+    "short_name": "Okey Masası",
+    "start_url": "./",
+    "display": "standalone",
+    "background_color": "#0f3a2a",
+    "theme_color": "#0f3a2a",
+    "icons": [
+        {
+            "src": "icon.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}

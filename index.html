@@ -46,6 +46,7 @@ button{font:inherit}
 .menu{display:grid;gap:10px}
 .mbtn{display:flex;align-items:center;gap:14px;width:100%;padding:11px 14px;border:0;border-radius:16px;text-align:left;color:#fff4df;cursor:pointer;background:linear-gradient(#a8692f,#7b4b25);box-shadow:0 4px 0 #4e2f12,0 8px 14px rgba(0,0,0,.35);touch-action:manipulation;transition:transform .14s,filter .14s}
 .mbtn.gold{background:linear-gradient(#f0bd48,#cc8f1c);color:#2a1d05;box-shadow:0 4px 0 #8a5d0c,0 8px 14px rgba(0,0,0,.35)}
+.mbtn.m101{text-decoration:none;background:linear-gradient(#1f6f4b,#144b33);border:1px solid rgba(224,168,46,.5);box-shadow:0 4px 0 #0b2d1e,0 8px 14px rgba(0,0,0,.32)}
 .mbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #4e2f12}
 .mbtn:disabled{opacity:.45;cursor:default}
 .mbtn b{display:block;font-size:18px}.mbtn small{display:block;font-size:13px;font-weight:400;opacity:.85;margin-top:2px}
@@ -417,7 +418,7 @@ const FB_CFG = /*__FB_CFG__*/null;
 const NAMES=["Ayşe","Mehmet","Zeynep","Ali","Elif","Can","Selin","Burak","Defne","Emre","Merve","Kerem","Ceren","Onur","Deniz","Ece","Mert","Naz"];
 const COL=["#c28f10","#1f5fbf","#1b1b1b","#c62828"];
 const NS=24;
-const APP_VERSION="0.4.3";
+const APP_VERSION="0.4.4";
 const LOCAL_REF={set:async()=>{},delete:async()=>{}};
 let lv=0,spd=0,sortOn=false,wasMine=false,doneSeen=false,muted=false,AC=null,confirmExit=false,tLeft=50,tInt=null,lastEvn=-1,pauseAt=0,lastTickSec=-1;
 const $=id=>document.getElementById(id);
@@ -589,7 +590,7 @@ function startRoomList(){
   listUnsub=db.collection("rooms").onSnapshot(qs=>{
     const now=Date.now(),arr=[];
     qs.forEach(doc=>{
-      const d=doc.data();if(!d||d.ver!==2||!d.codeHash||!d.name)return;
+      const d=doc.data();if(!d||d.ver!==2||d.mode==="101"||!d.codeHash||!d.name)return;
       const t=d.upAt||d.createdAt||0;if(now-t>ROOM_TTL)return;
       arr.push({id:doc.id,name:String(d.name).slice(0,24),n:(Array.isArray(d.seats)?d.seats:[]).filter(x=>x&&x.k=="h").length,play:d.phase!=="lobby",codeHash:d.codeHash,t:d.createdAt||0});
     });
@@ -773,7 +774,7 @@ async function joinRoom(code,isAuto){
   let hit=null;
   try{
     const qs=await db.collection("rooms").get(),c2=[];
-    qs.forEach(doc=>{const d=doc.data();if(d&&d.ver===2&&d.codeHash&&d.codeHash===codeHash(c,doc.id))c2.push({id:doc.id,t:d.upAt||d.createdAt||0})});
+    qs.forEach(doc=>{const d=doc.data();if(d&&d.ver===2&&d.mode!=="101"&&d.codeHash&&d.codeHash===codeHash(c,doc.id))c2.push({id:doc.id,t:d.upAt||d.createdAt||0})});
     c2.sort((a,b)=>b.t-a.t);hit=c2[0]||null;
   }catch(e){roomBusy=false;menuMsg="Odaya bağlanılamadı, bağlantını kontrol et.";render();return false}
   roomBusy=false;
@@ -1251,7 +1252,7 @@ function startAdminRooms(){
       const d=doc.data()||{};
       const seats=Array.isArray(d.seats)?d.seats:[],hs=seats.filter(x=>x&&x.k=="h");
       const t=d.upAt||d.createdAt||0;
-      arr.push({id:doc.id,name:String(d.name||doc.id).slice(0,24),play:d.phase!=="lobby",n:hs.length,humans:hs.map(x=>x.n||"Oyuncu"),t,old:now-t>ROOM_TTL});
+      arr.push({id:doc.id,name:String(d.name||doc.id).slice(0,24),is101:d.mode==="101",play:d.phase!=="lobby",n:hs.length,humans:hs.map(x=>x.n||"Oyuncu"),t,old:now-t>ROOM_TTL});
     });
     arr.sort((a,b)=>b.t-a.t);
     adminRooms=arr;
@@ -1324,7 +1325,7 @@ function adminHtml(){
     }).join(""):'<p class="rempty">Kayıtlı kullanıcı bulunamadı.</p>'}</div>`;
   }else if(adminTab=="rooms"){
     const oldCnt=adminRooms.filter(r=>r.old).length;
-    body=`<div class="atool"><small>Canlı · ${adminRooms.length} oda (${oldCnt} eski)</small><button class="abtn gold" id="acln"${!oldCnt?" disabled":""}>Eskileri Temizle</button></div><div class="alist">${adminRooms.length?adminRooms.map(r=>`<div class="arow"><div class="ainf"><div class="at1"><span>${esc(r.name)}</span><span class="abadge ${r.play?"":"grn"}">${r.play?"Oyunda":"Bekliyor"}</span>${r.old?`<span class="abadge red">Eski</span>`:""}</div><div class="at2"><span>${r.n}/4 insan: ${esc(r.humans.join(", ")||"Yok")}</span><span>Son hareket: ${fmtTime(r.t)}</span></div></div><button class="abtn red" data-delr="${esc(r.id)}">Odayı Kapat</button></div>`).join(""):'<p class="rempty">Şu an hiç oda yok.</p>'}</div>`;
+    body=`<div class="atool"><small>Canlı · ${adminRooms.length} oda (${oldCnt} eski)</small><button class="abtn gold" id="acln"${!oldCnt?" disabled":""}>Eskileri Temizle</button></div><div class="alist">${adminRooms.length?adminRooms.map(r=>`<div class="arow"><div class="ainf"><div class="at1"><span>${esc(r.name)}</span>${r.is101?`<span class="abadge">101</span>`:""}<span class="abadge ${r.play?"":"grn"}">${r.play?"Oyunda":"Bekliyor"}</span>${r.old?`<span class="abadge red">Eski</span>`:""}</div><div class="at2"><span>${r.n}/4 insan: ${esc(r.humans.join(", ")||"Yok")}</span><span>Son hareket: ${fmtTime(r.t)}</span></div></div><button class="abtn red" data-delr="${esc(r.id)}">Odayı Kapat</button></div>`).join(""):'<p class="rempty">Şu an hiç oda yok.</p>'}</div>`;
   }else{
     body=`<div class="atool"><small>Son ${adminLogs.length} giriş kaydı</small><button class="abtn red" id="alcl"${!adminLogs.length?" disabled":""}>Logları Temizle</button></div>${adminConfirmLogs?`<div class="aconf"><span>Tüm giriş logları silinsin mi?</span><span class="acbs"><button class="abtn" id="alno">Vazgeç</button><button class="abtn red" id="alyes">Evet, Sil</button></span></div>`:""}<div class="alist">${adminLogs.length?adminLogs.map(l=>`<div class="arow"><div class="ainf"><div class="at1"><span>${esc(l.name)}</span>${l.email?`<small style="opacity:.7;font-weight:600">@${esc(shortMail(l.email))}</small>`:""}${l.device?`<span class="abadge">${esc(l.device)}</span>`:""}</div><div class="at2"><span>${fmtTime(l.at)}</span></div></div></div>`).join(""):'<p class="rempty">Giriş kaydı yok.</p>'}</div>`;
   }
@@ -1355,7 +1356,7 @@ function render(){
     scr("menu");inLobby=true;wasMine=doneSeen=false;confirmExit=false;
     const onl=onlineReady();
     if(onl)startRoomList();else stopRoomList();
-    app.innerHTML=`${topBarHtml()}${menuMsg?`<div class="merr">${esc(menuMsg)}</div>`:""}<div class="grid2"><div class="panel"><div class="phdr">Oyun Modları</div><div class="menu"><button class="mbtn" id="m1"><span class="mi">🤖</span><span><b>Botlarla oyna</b><small>Hemen başla, üç bot seninle oynar</small></span></button><button class="mbtn gold" id="m2"${!onl||roomBusy?" disabled":""}><span class="mi">🌐</span><span><b>Masa Kur (Online)</b><small>${!onl?"Çevrimdışı modda kullanılamaz":roomBusy?"Masa hazırlanıyor…":"İsimli masa kur, gizli 4 haneli kodla davet et"}</small></span></button><div class="jbar"><input id="jcode" type="text" inputmode="numeric" maxlength="4" placeholder="Oda kodu (4 hane)" value="${esc(joinVal)}" autocomplete="off"${!onl||roomBusy?" disabled":""}><button id="jgo"${!onl||roomBusy?" disabled":""}>Katıl</button></div></div>${onl?`<div class="rbox"><div class="rhd"><b>Açık Masalar</b><small id="rcnt">${openRooms.length?openRooms.length+" masa":""}</small></div><div class="rlist" id="rlist">${roomListHtml()}</div></div>`:""}</div><div class="panel"><div class="phdr">İstatistik & Ayarlar</div>${menuStatHtml()}<div>${segHtml()}</div></div></div>${modalHtml()}<p class="ver">v${APP_VERSION}</p>`;
+    app.innerHTML=`${topBarHtml()}${menuMsg?`<div class="merr">${esc(menuMsg)}</div>`:""}<div class="grid2"><div class="panel"><div class="phdr">Oyun Modları</div><div class="menu"><button class="mbtn" id="m1"><span class="mi">🤖</span><span><b>Botlarla oyna</b><small>Hemen başla, üç bot seninle oynar</small></span></button><button class="mbtn gold" id="m2"${!onl||roomBusy?" disabled":""}><span class="mi">🌐</span><span><b>Masa Kur (Online)</b><small>${!onl?"Çevrimdışı modda kullanılamaz":roomBusy?"Masa hazırlanıyor…":"İsimli masa kur, gizli 4 haneli kodla davet et"}</small></span></button><div class="jbar"><input id="jcode" type="text" inputmode="numeric" maxlength="4" placeholder="Oda kodu (4 hane)" value="${esc(joinVal)}" autocomplete="off"${!onl||roomBusy?" disabled":""}><button id="jgo"${!onl||roomBusy?" disabled":""}>Katıl</button></div></div>${onl?`<div class="rbox"><div class="rhd"><b>Açık Masalar</b><small id="rcnt">${openRooms.length?openRooms.length+" masa":""}</small></div><div class="rlist" id="rlist">${roomListHtml()}</div></div>`:""}<a class="mbtn m101" href="./okey101.html"><span class="mi">🃏</span><span><b>101 Okey</b><small>21 taşlı klasik 101 masasına geç</small></span></a></div><div class="panel"><div class="phdr">İstatistik & Ayarlar</div>${menuStatHtml()}<div>${segHtml()}</div></div></div>${modalHtml()}<p class="ver">v${APP_VERSION}</p>`;
     bindProf();bindLv();bindRoomList();bindModal();on("m1",soloGame);on("m2",newTable);
     const jc=$("jcode");
     if(jc){jc.oninput=()=>{jc.value=jc.value.replace(/\D/g,"").slice(0,4);joinVal=jc.value};jc.onkeydown=e=>{if(e.key=="Enter")joinRoom(jc.value)}}

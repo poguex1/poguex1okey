@@ -28,9 +28,12 @@ jobs:
             const fs = require("fs");
             const cfg = process.env.FB_CFG.trim();
             JSON.parse(cfg);
-            const html = fs.readFileSync("index.html", "utf8");
-            if (!html.includes("/*__FB_CFG__*/null")) throw new Error("FB_CFG placeholder bulunamadi!");
-            fs.writeFileSync("dist/index.html", html.replace("/*__FB_CFG__*/null", cfg));
+            for (const f of ["index.html", "okey101.html"]) {
+              if (!fs.existsSync(f)) continue;
+              const html = fs.readFileSync(f, "utf8");
+              if (!html.includes("/*__FB_CFG__*/null")) throw new Error(f + " icinde FB_CFG bulunamadi!");
+              fs.writeFileSync("dist/" + f, html.replace("/*__FB_CFG__*/null", cfg));
+            }
           '
           cp -f preview.png icon.png manifest.json dist/ 2>/dev/null || true
       - uses: actions/configure-pages@v6

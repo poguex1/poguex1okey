@@ -35,7 +35,7 @@ jobs:
               fs.writeFileSync("dist/" + f, html.replace("/*__FB_CFG__*/null", cfg));
             }
           '
-          cp -f preview.png icon.png manifest.json dist/ 2>/dev/null || true
+          cp -f preview.png icon.png icon-192.png icon-512.png manifest.json sw.js dist/ 2>/dev/null || true
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

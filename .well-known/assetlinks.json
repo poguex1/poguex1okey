@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.poguex1.okey",
+        "sha256_cert_fingerprints": ["6C:05:98:6C:6C:92:A4:C6:7D:E1:21:75:57:3E:91:D2:9A:FD:29:4C:AC:BF:7A:CA:ED:90:55:53:C7:A7:AB:41"]
+      }
+    }]
